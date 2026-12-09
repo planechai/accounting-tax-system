@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>會計＋利得稅計算系統（試行版）｜StartFree 會計部</title>
+  <meta name="description" content="試行版：入帳→審計→稅務計算→回覆信。工作底稿，非正式稅務局表格。">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="badge trial">試行版 Trial · 未 Commissioning</span>
+      <h1>會計＋利得稅計算系統</h1>
+      <p>Data Entry → Accounting → Auditing → Tax Computation → Tax Return → Reply Letter<br>
+      參考香港會計師公會 QP Module 14（Taxation）CLP／Pilot Paper 及稅務局 IR957 格式</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="disclaimer" role="note">
+      <strong>免責聲明：</strong>本系統產出屬<strong>工作底稿</strong>，<strong>非正式稅務局表格或軟件</strong>，不構成稅務意見。
+      所有數字、稅務調整及回覆信必須由合資格會計師／稅務代表按現行《稅務條例》及客戶完整事實覆核後方可使用。
+      稅務局評稅以官方為準。示範數據已標示「示範」，資料只存於此瀏覽器本機。
+    </div>
+
+    <div class="flow" aria-label="四段流程">
+      <div class="flow-step"><strong>1. 入帳／會計</strong>日記帳、試算表、損益、財務狀況</div>
+      <div class="flow-step"><strong>2. 審計</strong>審計調整 → 經審計財務報表</div>
+      <div class="flow-step"><strong>3. 稅務</strong>稅務調整 → QP 式計算 → 報稅欄位</div>
+      <div class="flow-step"><strong>4. 回覆信</strong>自動草稿（不對外寄出）</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" type="button" id="btn-blank">開始空白帳冊（自行入帳）</button>
+      <button class="btn" type="button" id="btn-load-demo">載入／重設示範數據</button>
+      <button class="btn ghost" type="button" id="btn-clear">清除本機儲存</button>
+    </div>
+
+    <nav class="tabs" aria-label="功能分頁">
+      <button type="button" class="active" data-tab="booking">① 入帳／會計</button>
+      <button type="button" data-tab="audit">② 審計</button>
+      <button type="button" data-tab="tax">③ 稅務計算</button>
+      <button type="button" data-tab="letter">④ 回覆信</button>
+      <button type="button" data-tab="refs">參考／QP 測試</button>
+    </nav>
+
+    <div id="main-panel"></div>
+
+    <footer class="note">
+      StartFree 會計部 · 試行版路徑 /workspace/accounting-tax-system/ · 開發階段：Reference → Build Trial → Test → Fix（未做正式站 Commissioning）
+    </footer>
+  </div>
+
+  <script src="./js/official-rates.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

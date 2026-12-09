@@ -1,0 +1,153 @@
+/* Accounting + Tax Computation 試行版 */
+:root {
+  --bg: #f4f6f8;
+  --card: #fff;
+  --ink: #1a2332;
+  --muted: #5c6b7a;
+  --line: #d8dee6;
+  --brand: #0b6e4f;
+  --brand-2: #0a4d68;
+  --warn: #9a6700;
+  --danger: #b42318;
+  --ok: #067647;
+  --demo: #7c3aed;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(26, 35, 50, 0.08);
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  line-height: 1.55; font-size: 15px;
+}
+a { color: var(--brand-2); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.top {
+  background: linear-gradient(135deg, #0a4d68, #0b6e4f);
+  color: #fff; padding: 1.25rem 0 1rem;
+}
+.top .wrap { padding-bottom: 0.5rem; }
+.top h1 { margin: 0 0 0.35rem; font-size: 1.45rem; font-weight: 700; }
+.top p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+.badge {
+  display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.badge.demo { background: #ede9fe; color: var(--demo); }
+.badge.trial { background: rgba(255,255,255,0.2); color: #fff; }
+.disclaimer {
+  background: #fff7ed; border: 1px solid #fdba74; color: #9a3412;
+  border-radius: var(--radius); padding: 0.85rem 1rem; margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.flow {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+}
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
+.flow-step {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.7rem 0.8rem; font-size: 0.82rem; color: var(--muted);
+}
+.flow-step strong { display: block; color: var(--ink); font-size: 0.9rem; margin-bottom: 0.2rem; }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;
+}
+.tabs button {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 0.45rem 0.9rem; cursor: pointer; font-weight: 600;
+}
+.tabs button.active {
+  background: var(--brand); color: #fff; border-color: var(--brand);
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem 1.1rem; margin-bottom: 1rem;
+}
+.card h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.card h3 { margin: 1rem 0 0.5rem; font-size: 0.98rem; color: var(--brand-2); }
+.meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.75rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+table.data {
+  width: 100%; border-collapse: collapse; font-size: 0.88rem;
+}
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: 0.4rem 0.45rem; text-align: left;
+}
+table.data th { background: #f0f4f8; font-weight: 700; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+.ok { color: var(--ok); font-weight: 700; }
+.warn { color: var(--warn); font-weight: 700; }
+.err { color: var(--danger); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+button.btn, .btn {
+  appearance: none; border: none; border-radius: 8px; padding: 0.55rem 0.95rem;
+  background: var(--brand); color: #fff; font-weight: 700; cursor: pointer;
+}
+button.btn.secondary { background: var(--brand-2); }
+button.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+textarea.letter {
+  width: 100%; min-height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--line);
+  line-height: 1.45;
+}
+.kv { display: grid; grid-template-columns: 200px 1fr; gap: 0.35rem 0.75rem; font-size: 0.9rem; }
+.kv div:nth-child(odd) { color: var(--muted); }
+.sources { font-size: 0.82rem; color: var(--muted); }
+.sources li { margin-bottom: 0.25rem; }
+.pill {
+  display: inline-block; padding: 0.1rem 0.45rem; border-radius: 6px;
+  background: #ecfdf3; color: var(--ok); font-size: 0.78rem; font-weight: 700;
+}
+.pill.bad { background: #fef3f2; color: var(--danger); }
+.comp-box {
+  background: #f8fafc; border: 1px dashed var(--line); border-radius: 8px;
+  padding: 0.85rem 1rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.86rem;
+  white-space: pre-wrap;
+}
+footer.note {
+  margin-top: 1.5rem; color: var(--muted); font-size: 0.82rem; text-align: center;
+}
+
+/* —— 資料入帳表單 —— */
+.badge.user { background: #e0f2fe; color: #075985; }
+.entry-form {
+  border: 1px solid #b7d7c9; background: #f6fbf8; border-radius: var(--radius);
+  padding: 0.9rem 1rem; margin: 0.5rem 0 1.25rem;
+}
+.form-row { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
+.form-row.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 800px) { .form-row.three { grid-template-columns: 1fr; } }
+.form-row label, .tax-settings label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+input[type="text"], input[type="number"], input[type="date"], select {
+  font: inherit; font-size: 0.9rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color: var(--ink); width: 100%;
+}
+.lines-editor input[type="number"], .num-in { text-align: right; font-variant-numeric: tabular-nums; }
+.lines-editor select { min-width: 220px; }
+button.btn.tiny { padding: 0.25rem 0.55rem; font-size: 0.78rem; border-radius: 6px; }
+.balance-hint { margin: 0.4rem 0; min-height: 1.2em; }
+.form-errors { color: var(--danger); font-weight: 600; font-size: 0.88rem; }
+.form-ok { color: var(--ok); font-weight: 600; font-size: 0.88rem; }
+.entry-block { margin-bottom: 0.75rem; }
+.nowrap { white-space: nowrap; }
+label.check { display: flex; gap: 0.5rem; align-items: center; font-weight: 500; color: var(--ink); margin: 0.3rem 0; }
+label.check input { width: auto; }
+.new-row td { background: #fbfcfd; }
+
+/* —— 利得稅計算表（表格對齊） —— */
+.comp-head { margin-bottom: 0.5rem; font-size: 0.92rem; }
+.comp-head .comp-title { font-weight: 700; font-size: 1rem; }
+table.comp-table td.num, table.comp-table th.num {
+  text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 11rem;
+}
+table.comp-table td.lbl { width: auto; }
+table.comp-table .indent { padding-left: 1.5rem; display: inline-block; }
+table.comp-table tr.row-section td { font-weight: 700; background: #f8fafc; }
+table.comp-table tr.row-subtotal td { font-weight: 600; }
+table.comp-table tr.row-total td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 3px double var(--ink); }
+table.comp-table tr.row-tax td { background: #f0fdf4; }
+.comp-warn { color: var(--warn); font-size: 0.85rem; }
